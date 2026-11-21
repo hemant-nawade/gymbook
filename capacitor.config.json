@@ -1,0 +1,9 @@
+{
+  "appId": "com.fitdesk.app",
+  "appName": "FitDesk",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "StatusBar": { "style": "LIGHT", "backgroundColor": "#FFFFFF", "overlaysWebView": false }
+  }
+}
