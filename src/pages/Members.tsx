@@ -45,7 +45,7 @@ export default function Members() {
 
   return (
     <div className="rise">
-      <PageHeader title="Members" subtitle={`${counts.all} active profiles`}
+      <PageHeader title="Members" subtitle={`${counts.all} active profiles`} icon={<Users className="h-6 w-6" />}
         action={<Link to="/app/members/new"><Button icon={<UserPlus className="h-4 w-4" />}>Add</Button></Link>} />
 
       <div className="relative mb-3">
@@ -72,9 +72,9 @@ export default function Members() {
             action={!rows.length && <Link to="/app/members/new"><Button icon={<UserPlus className="h-4 w-4" />}>Add member</Button></Link>} />
         </div>
       ) : (
-        <div className="card divide-y divide-ink-100 overflow-hidden">
+        <div className="card divide-y divide-white/70 overflow-hidden">
           {list.map((m) => (
-            <div key={m.id} className="flex items-center gap-3 px-4 py-3 transition hover:bg-ink-50/60">
+            <div key={m.id} className="flex items-center gap-3 px-4 py-3 transition hover:bg-white/60">
               <Link to={`/app/members/${m.id}`} className="flex min-w-0 flex-1 items-center gap-3">
                 <Avatar name={m.name} url={m.photo_url} />
                 <div className="min-w-0 flex-1">

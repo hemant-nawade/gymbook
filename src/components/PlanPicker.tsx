@@ -58,7 +58,7 @@ export default function PlanPicker({ plans, value, onChange, isRenewal }: {
       {plans.length === 0 && <p className="text-sm text-ink-500">No active plans. Create one in Plans first.</p>}
 
       {plan && (
-        <div className="space-y-4 rounded-2xl bg-ink-50 p-4">
+        <div className="space-y-4 rounded-2xl bg-white/55 p-4">
           <div className="grid grid-cols-2 gap-3">
             <Field label="Start date"><input className="input" type="date" value={value.start} onChange={(e) => set({ start: e.target.value })} /></Field>
             <Field label="Discount (₹)">

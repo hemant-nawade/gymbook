@@ -3,7 +3,9 @@ import { Navigate, useNavigate } from 'react-router-dom'
 import { CalendarCheck, Check, Clock, Dumbbell, KeyRound, LogOut, MapPin, Phone, Receipt, Flame } from 'lucide-react'
 import { errMsg, supabase, type MemberStatus } from '../lib/supabase'
 import { fmtDate, fmtDateTime, inr, todayISO } from '../lib/format'
-import { Avatar, Button, ErrorNote, Field, Modal, Segmented, Spinner, StatusBadge, toast } from '../components/ui'
+import { Button, CountUp, ErrorNote, Field, Modal, Ring, Segmented, Spinner, StatusBadge, toast } from '../components/ui'
+import MemberCard from '../components/MemberCard'
+import { AreaChart } from '../components/charts'
 import { getToken, setToken } from './PortalLogin'
 
 type Portal = {
@@ -18,6 +20,7 @@ type Portal = {
   payments: { id: string; amount: number; mode: string; paid_on: string; note: string | null }[]
   attendance: string[]
   checked_in_today: boolean
+  progress?: { recorded_on: string; weight_kg: number | null; body_fat: number | null; waist_cm: number | null }[]
 }
 
 function streak(dates: string[]) {
@@ -33,7 +36,7 @@ export default function PortalHome() {
   const navigate = useNavigate()
   const token = getToken()
   const [data, setData] = useState<Portal | null>(null)
-  const [tab, setTab] = useState<'payments' | 'plans' | 'attendance'>('payments')
+  const [tab, setTab] = useState<'payments' | 'plans' | 'attendance' | 'progress'>('payments')
   const [busy, setBusy] = useState(false)
   const [pinOpen, setPinOpen] = useState(false)
 
@@ -65,9 +68,9 @@ export default function PortalHome() {
   }
 
   return (
-    <div className="safe-top safe-bottom min-h-full bg-ink-50">
-      <header className="sticky top-0 z-20 border-b border-ink-100 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-xl items-center justify-between px-4">
+    <div className="safe-top safe-bottom min-h-full">
+      <header className="sticky top-0 z-20 px-3 pt-2">
+        <div className="glass mx-auto flex h-14 max-w-xl items-center justify-between rounded-[20px] px-3">
           <div className="flex min-w-0 items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500 text-white"><Dumbbell className="h-[18px] w-[18px]" /></div>
             <p className="truncate font-extrabold">{gym.name}</p>
@@ -80,45 +83,30 @@ export default function PortalHome() {
       </header>
 
       <main className="rise mx-auto max-w-xl space-y-4 px-4 py-5">
-        {/* Member card */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-500 via-brand-500 to-brand-700 p-5 text-white shadow-[0_16px_40px_-16px_rgba(255,91,31,.7)]">
-          <div className="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-white/10" />
-          <div className="absolute -bottom-20 left-10 h-44 w-44 rounded-full bg-white/10" />
-          <div className="relative">
-            <div className="flex items-center justify-between">
-              <p className="text-xs font-bold uppercase tracking-[.2em] text-white/80">Member card</p>
-              <span className="chip bg-white/20 text-white">{m.status === 'no_plan' ? 'No plan' : m.status.charAt(0).toUpperCase() + m.status.slice(1)}</span>
-            </div>
-            <div className="mt-4 flex items-center gap-3">
-              <div className="rounded-full ring-2 ring-white/60"><Avatar name={m.name} url={m.photo_url} size={56} /></div>
-              <div className="min-w-0">
-                <p className="truncate text-xl font-extrabold">{m.name}</p>
-                <p className="font-mono text-lg font-bold tracking-widest text-white/90">{m.member_code}</p>
-              </div>
-            </div>
-            <div className="mt-5 grid grid-cols-3 gap-2 text-sm">
-              <div><p className="text-white/70">Plan</p><p className="truncate font-bold">{m.plan_name || '—'}</p></div>
-              <div><p className="text-white/70">Valid till</p><p className="font-bold">{m.end_date ? fmtDate(m.end_date) : '—'}</p></div>
-              <div><p className="text-white/70">Member since</p><p className="font-bold">{fmtDate(m.joined_on).slice(3)}</p></div>
-            </div>
-          </div>
-        </div>
+        <MemberCard gymName={gym.name} gymCode={gym.code} name={m.name} code={m.member_code} photo={m.photo_url}
+          plan={m.plan_name} validTill={m.end_date} status={m.status} since={m.joined_on} />
 
-        {/* Status strip */}
-        <div className="grid grid-cols-3 gap-3">
-          <div className="card p-3.5 text-center">
-            <p className={`text-2xl font-extrabold ${m.days_left === null ? 'text-ink-400' : m.days_left < 0 ? 'text-red-600' : m.days_left <= 7 ? 'text-amber-600' : 'text-emerald-600'}`}>
-              {m.days_left === null ? '—' : Math.max(0, m.days_left)}
-            </p>
-            <p className="text-xs font-semibold text-ink-500">Days left</p>
+        <div className="grid grid-cols-[auto_1fr] gap-3">
+          <div className="card flex items-center justify-center p-3">
+            <Ring value={Math.max(0, m.days_left || 0)} max={Math.max(1, m.start_date && m.end_date ? Math.round((new Date(m.end_date).getTime() - new Date(m.start_date).getTime()) / 864e5) + 1 : 30)} size={104} stroke={11}
+              color={m.days_left === null ? '#CBD5E1' : m.days_left < 0 ? '#EF4444' : m.days_left <= 7 ? '#F59E0B' : 'url(#fd-ring)'}>
+              <span className="text-2xl font-extrabold leading-none">{m.days_left === null ? '—' : Math.max(0, m.days_left)}</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-ink-500">days left</span>
+            </Ring>
           </div>
-          <div className="card p-3.5 text-center">
-            <p className="text-2xl font-extrabold">{thisMonth}</p>
-            <p className="text-xs font-semibold text-ink-500">Visits this month</p>
-          </div>
-          <div className="card p-3.5 text-center">
-            <p className="flex items-center justify-center gap-1 text-2xl font-extrabold"><Flame className="h-5 w-5 text-brand-500" />{streak(data.attendance)}</p>
-            <p className="text-xs font-semibold text-ink-500">Day streak</p>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="card flex flex-col justify-center p-3.5">
+              <p className="text-2xl font-extrabold"><CountUp value={thisMonth} /></p>
+              <p className="text-xs font-bold text-ink-500">Visits this month</p>
+            </div>
+            <div className="card flex flex-col justify-center p-3.5">
+              <p className="flex items-center gap-1 text-2xl font-extrabold"><Flame className="h-5 w-5 text-brand-500" /><CountUp value={streak(data.attendance)} /></p>
+              <p className="text-xs font-bold text-ink-500">Day streak</p>
+            </div>
+            <div className="card col-span-2 flex items-center justify-between p-3.5">
+              <p className="text-xs font-bold text-ink-500">Total visits</p>
+              <p className="text-lg font-extrabold">{data.attendance.length}</p>
+            </div>
           </div>
         </div>
 
@@ -147,10 +135,11 @@ export default function PortalHome() {
             { value: 'payments', label: 'Payments', count: data.payments.length },
             { value: 'plans', label: 'Plans', count: data.memberships.length },
             { value: 'attendance', label: 'Attendance', count: data.attendance.length },
+            { value: 'progress', label: 'Progress', count: (data.progress || []).length },
           ]} />
           <div className="mt-2">
             {tab === 'payments' && (data.payments.length === 0 ? <p className="py-6 text-center text-sm text-ink-500">No payments yet</p> :
-              <div className="divide-y divide-ink-100">{data.payments.map((p) => (
+              <div className="divide-y divide-white/70">{data.payments.map((p) => (
                 <div key={p.id} className="flex items-center gap-3 py-3">
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"><Receipt className="h-4 w-4" /></div>
                   <div className="flex-1"><p className="font-semibold">{inr(p.amount)}</p><p className="text-xs text-ink-500">{fmtDateTime(p.paid_on)}</p></div>
@@ -158,7 +147,7 @@ export default function PortalHome() {
                 </div>))}
               </div>)}
             {tab === 'plans' && (data.memberships.length === 0 ? <p className="py-6 text-center text-sm text-ink-500">No memberships yet</p> :
-              <div className="divide-y divide-ink-100">{data.memberships.map((s) => (
+              <div className="divide-y divide-white/70">{data.memberships.map((s) => (
                 <div key={s.id} className="flex items-center justify-between py-3">
                   <div><p className="font-semibold">{s.plan_name}</p><p className="text-xs text-ink-500">{fmtDate(s.start_date)} → {fmtDate(s.end_date)}</p></div>
                   <div className="text-right"><p className="font-bold">{inr(s.total)}</p>
@@ -166,6 +155,14 @@ export default function PortalHome() {
                 </div>))}
               </div>)}
             {tab === 'attendance' && <AttendanceCalendar dates={data.attendance} />}
+            {tab === 'progress' && ((data.progress || []).filter((p) => p.weight_kg).length < 2
+              ? <p className="py-6 text-center text-sm text-ink-500">Your trainer will record your weight & measurements here.</p>
+              : <div className="pt-2">
+                  <p className="mb-1 text-sm font-semibold text-ink-500">Weight journey</p>
+                  <AreaChart data={data.progress!.filter((p) => p.weight_kg).map((p) => ({ label: fmtDate(p.recorded_on).slice(0, 6), value: Number(p.weight_kg) }))} height={140} format={(n) => `${n} kg`} />
+                  {(() => { const w = data.progress!.filter((p) => p.weight_kg); const diff = Number(w[w.length - 1].weight_kg) - Number(w[0].weight_kg); return (
+                    <p className={`mt-2 text-center text-sm font-extrabold ${diff <= 0 ? 'text-emerald-600' : 'text-violet-600'}`}>{diff <= 0 ? '▼' : '▲'} {Math.abs(diff).toFixed(1)} kg since {fmtDate(w[0].recorded_on)} 💪</p>) })()}
+                </div>)}
           </div>
         </div>
 
@@ -202,7 +199,7 @@ function AttendanceCalendar({ dates }: { dates: string[] }) {
           const on = set.has(iso)
           return (
             <div key={d} className={`flex aspect-square items-center justify-center rounded-lg text-sm ${
-              on ? 'bg-brand-500 font-bold text-white' : d === today ? 'border-2 border-brand-300 text-ink-800' : d > today ? 'text-ink-300' : 'bg-ink-50 text-ink-500'}`}>
+              on ? 'bg-brand-500 font-bold text-white' : d === today ? 'border-2 border-brand-300 text-ink-800' : d > today ? 'text-ink-300' : 'bg-white/55 text-ink-500'}`}>
               {d}
             </div>
           )

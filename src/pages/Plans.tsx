@@ -46,7 +46,7 @@ export default function Plans() {
 
   return (
     <div className="rise">
-      <PageHeader title="Membership plans" subtitle="Set your own durations and prices"
+      <PageHeader title="Membership plans" subtitle="Set your own durations and prices" icon={<CreditCard className="h-6 w-6" />}
         action={<Button icon={<Plus className="h-4 w-4" />} onClick={() => { setErr(null); setEdit({ ...blank }) }}>New plan</Button>} />
       {!plans ? <Spinner /> : plans.length === 0 ? (
         <div className="card"><Empty icon={<CreditCard className="h-6 w-6" />} title="No plans yet" text="Create plans like Monthly, Quarterly, Couple, Personal Training…"

@@ -33,10 +33,10 @@ export default function PortalLogin() {
   }
 
   return (
-    <div className="safe-top min-h-full bg-white">
-      <div className="mx-auto max-w-md px-5 py-6">
+    <div className="safe-top flex min-h-full flex-col items-center justify-center px-4 py-6">
+      <div className="glass-strong rise w-full max-w-md rounded-[30px] px-6 py-7">
         <Link to="/" className="inline-flex items-center gap-1 text-sm font-semibold text-ink-500"><ArrowLeft className="h-4 w-4" /> Back</Link>
-        <div className="mt-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-ink-900 text-white"><IdCard className="h-6 w-6" /></div>
+        <div className="mt-8 icon-tile mirror-auto relative h-12 w-12 overflow-hidden bg-[linear-gradient(135deg,#6D28D9,#8B5CF6_50%,#E8407A)]"><IdCard className="h-6 w-6" /></div>
         <h1 className="mt-5 text-[28px] font-extrabold tracking-tight">Member login</h1>
         <p className="mt-1 text-ink-500">See your membership, payments and attendance.</p>
 

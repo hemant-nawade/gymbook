@@ -2,7 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import type { ReactNode } from 'react'
 import { GymProvider, useGym } from './context/GymContext'
 import { isConfigured } from './lib/supabase'
-import { Spinner } from './components/ui'
+import { Background, Spinner } from './components/ui'
 import Layout from './components/Layout'
 import Welcome from './pages/Welcome'
 import AuthPage from './pages/AuthPage'
@@ -19,10 +19,13 @@ import Subscription from './pages/Subscription'
 import PortalLogin from './portal/PortalLogin'
 import PortalHome from './portal/PortalHome'
 import SetupNeeded from './pages/SetupNeeded'
+import Enquiries from './pages/Enquiries'
+import Expenses from './pages/Expenses'
+import Reports from './pages/Reports'
 
 function RequireGym({ children }: { children: ReactNode }) {
   const { session, gym, loading } = useGym()
-  if (loading) return <Spinner className="min-h-screen" />
+  if (loading) return <Spinner className="min-h-screen" label="Loading FitDesk…" />
   if (!session) return <Navigate to="/login" replace />
   if (!gym) return <Navigate to="/onboarding" replace />
   return <>{children}</>
@@ -30,7 +33,7 @@ function RequireGym({ children }: { children: ReactNode }) {
 
 function RequireSession({ children }: { children: ReactNode }) {
   const { session, gym, loading } = useGym()
-  if (loading) return <Spinner className="min-h-screen" />
+  if (loading) return <Spinner className="min-h-screen" label="Loading FitDesk…" />
   if (!session) return <Navigate to="/login" replace />
   if (gym) return <Navigate to="/app" replace />
   return <>{children}</>
@@ -38,15 +41,16 @@ function RequireSession({ children }: { children: ReactNode }) {
 
 function Home() {
   const { session, gym, loading } = useGym()
-  if (loading) return <Spinner className="min-h-screen" />
+  if (loading) return <Spinner className="min-h-screen" label="Loading FitDesk…" />
   if (session) return <Navigate to={gym ? '/app' : '/onboarding'} replace />
   return <Welcome />
 }
 
 export default function App() {
-  if (!isConfigured) return <SetupNeeded />
+  if (!isConfigured) return <><Background /><SetupNeeded /></>
   return (
     <BrowserRouter>
+      <Background />
       <GymProvider>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -65,6 +69,9 @@ export default function App() {
             <Route path="checkin" element={<CheckIn />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="subscription" element={<Subscription />} />
+            <Route path="enquiries" element={<Enquiries />} />
+            <Route path="expenses" element={<Expenses />} />
+            <Route path="reports" element={<Reports />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

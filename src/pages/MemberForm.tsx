@@ -1,6 +1,7 @@
-import { useEffect, useState, type FormEvent } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { ArrowLeft, Camera } from 'lucide-react'
+import { uploadMemberPhoto } from '../lib/photo'
 import { errMsg, supabase, type Member } from '../lib/supabase'
 import { useGym } from '../context/GymContext'
 import { todayISO } from '../lib/format'
@@ -18,7 +19,11 @@ export default function MemberForm() {
   const { gym } = useGym()
   const navigate = useNavigate()
   const plans = usePlans(gym?.id)
-  const [f, setF] = useState(blank)
+  const [params] = useSearchParams()
+  const enquiryId = params.get('enquiry')
+  const [f, setF] = useState({ ...blank, name: params.get('name') || '', phone: params.get('phone') || '' })
+  const [photo, setPhoto] = useState<File | null>(null)
+  const preview = useMemo(() => (photo ? URL.createObjectURL(photo) : null), [photo])
   const [draft, setDraft] = useState<PlanDraft>(emptyDraft())
   const [loading, setLoading] = useState(editing)
   const [busy, setBusy] = useState(false)
@@ -66,7 +71,9 @@ export default function MemberForm() {
         })
         if (e2) throw e2
       }
-      toast(`Member added · ID ${m.member_code}`)
+      if (photo) { try { await uploadMemberPhoto(gym.id, m.id, photo) } catch (pe) { toast(errMsg(pe), 'err') } }
+      if (enquiryId) await supabase.from('enquiries').update({ status: 'joined', member_id: m.id }).eq('id', enquiryId)
+      toast(`Member added · ID ${m.member_code} 🎉`)
       navigate(`/app/members/${m.id}`, { replace: true })
     } catch (e) {
       setErr(errMsg(e))
@@ -86,7 +93,16 @@ export default function MemberForm() {
 
       <form onSubmit={submit} className="space-y-5">
         <section className="card space-y-4 p-5">
-          <h2 className="font-bold">Basic details</h2>
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="font-bold">Basic details</h2>
+            {!editing && (
+              <label className="relative flex h-16 w-16 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-white/70 text-ink-400 ring-2 ring-white shadow-md hover:text-brand-500">
+                {preview ? <img src={preview} className="h-full w-full object-cover" alt="" /> : <Camera className="h-6 w-6" />}
+                <input type="file" accept="image/*" capture="user" className="hidden" onChange={(e) => setPhoto(e.target.files?.[0] || null)} />
+              </label>
+            )}
+          </div>
+          {enquiryId && <p className="rounded-2xl bg-emerald-50/90 px-3 py-2 text-sm font-semibold text-emerald-700">Converting enquiry → member. It will be marked as joined.</p>}
           <Field label="Full name *"><input className="input" required value={f.name} onChange={set('name')} placeholder="e.g. Ravi Kumar" /></Field>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Mobile *" hint={!editing ? 'Last 4 digits become the member portal PIN' : undefined}>

@@ -35,13 +35,13 @@ export default function Payments() {
 
   return (
     <div className="rise">
-      <PageHeader title="Payments" subtitle="All fees collected" />
+      <PageHeader title="Payments" subtitle="All fees collected" icon={<Wallet className="h-6 w-6" />} />
       <div className="mb-4"><Segmented<Range> value={range} onChange={setRange} options={[
         { value: 'today', label: 'Today' }, { value: 'week', label: '7 days' }, { value: 'month', label: 'This month' }, { value: 'all', label: 'All time' },
       ]} /></div>
 
       <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
-        <div className="col-span-2 rounded-2xl bg-ink-900 p-4 text-white sm:col-span-1">
+        <div className="glass-dark mirror-auto col-span-2 rounded-[22px] p-4 sm:col-span-1">
           <p className="text-sm text-white/70">Collected</p>
           <p className="text-2xl font-extrabold">{inr(summary.total)}</p>
         </div>
@@ -56,9 +56,9 @@ export default function Payments() {
       {!rows ? <Spinner /> : rows.length === 0 ? (
         <div className="card"><Empty icon={<Wallet className="h-6 w-6" />} title="No payments in this period" text="Payments recorded while adding or renewing members show up here." /></div>
       ) : (
-        <div className="card divide-y divide-ink-100">
+        <div className="card divide-y divide-white/70">
           {rows.map((r) => (
-            <Link key={r.id} to={`/app/members/${r.member_id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-ink-50/60">
+            <Link key={r.id} to={`/app/members/${r.member_id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-white/60">
               <Avatar name={r.members?.name || '?'} url={r.members?.photo_url} size={40} />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{r.members?.name} <span className="text-xs font-bold text-ink-400">{r.members?.member_code}</span></p>

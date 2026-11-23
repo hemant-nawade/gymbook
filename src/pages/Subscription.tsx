@@ -60,9 +60,9 @@ export default function Subscription() {
 
   return (
     <div className="rise">
-      <PageHeader title="Subscription" subtitle="Your FitDesk plan" />
+      <PageHeader title="Subscription" subtitle="Your FitDesk plan" icon={<Crown className="h-6 w-6" />} />
 
-      <div className={`mb-5 rounded-3xl p-5 ${isLive ? 'bg-gradient-to-br from-ink-900 to-ink-700 text-white' : 'bg-red-600 text-white'}`}>
+      <div className={`mb-5 rounded-[26px] p-5 ${isLive ? 'glass-hero mirror-auto' : 'bg-red-600 text-white'}`}>
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15"><Crown className="h-5 w-5 text-amber-300" /></div>
           <div>

@@ -21,11 +21,22 @@ Stack: React + Vite + TypeScript + Tailwind · Supabase · Capacitor · Razorpay
 - Digital member card, kitne din bache, pending amount, payment history, plan history
 - Attendance calendar, streak, self check-in, PIN badalna
 
+## v2 — naya kya hai
+- 🪞 Glass ("mirror") design, animated background, count-up numbers, rings, check-in animation
+- 📞 Enquiries / leads with follow-ups → "Make member"
+- 🧾 Expenses → real profit on dashboard
+- 📊 Reports: revenue vs expenses, plan-wise, payment modes, busy hours, top members, CSV export
+- 📷 Member photos, 🪪 QR member card, ⚖️ weight/body progress (portal mein graph)
+- 🎂 Birthdays today, follow-ups due on dashboard
+- ✨ Settings → **Load demo data** (25 members + 6 mahine ka data) / Remove demo data
+
+**v2 update ke liye:** Supabase → SQL Editor mein `supabase/schema_v2.sql` ek baar Run karo (schema.sql ke baad). Phir `npm install` aur `npm run dev`.
+
 ## Setup (ek baar karna hai)
 
 ### 1. Supabase
 1. supabase.com par naya project banao
-2. **SQL Editor → New query** kholo, `supabase/schema.sql` ka poora code paste karke **Run** dabao
+2. **SQL Editor → New query** kholo, `supabase/schema.sql` ka poora code paste karke **Run** dabao. Phir isi tarah `supabase/schema_v2.sql` bhi Run karo
 3. **Authentication → Providers → Email** mein "Confirm email" OFF kar do (testing ke liye aasaan rahega)
 4. **Settings → API** se Project URL aur anon key copy kar lo
 

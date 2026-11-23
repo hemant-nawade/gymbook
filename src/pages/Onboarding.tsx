@@ -25,10 +25,10 @@ export default function Onboarding() {
   }
 
   return (
-    <div className="safe-top min-h-full bg-white">
-      <div className="mx-auto max-w-md px-5 py-6">
+    <div className="safe-top flex min-h-full flex-col items-center justify-center px-4 py-6">
+      <div className="glass-strong rise w-full max-w-md rounded-[30px] px-6 py-7">
         <div className="flex items-center justify-between">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-500 text-white"><Dumbbell className="h-5 w-5" /></div>
+          <div className="icon-tile mirror-auto relative h-11 w-11 overflow-hidden bg-[linear-gradient(135deg,#FF7A3D,#E8407A_60%,#8B5CF6)]"><Dumbbell className="h-5 w-5" /></div>
           <button onClick={signOut} className="flex items-center gap-1 text-sm font-semibold text-ink-500"><LogOut className="h-4 w-4" /> Log out</button>
         </div>
         <h1 className="mt-6 text-[28px] font-extrabold tracking-tight">Set up your gym</h1>
@@ -43,7 +43,7 @@ export default function Onboarding() {
             <Field label="City"><input className="input" required value={f.city} onChange={set('city')} placeholder="Pune" /></Field>
             <Field label="Area"><input className="input" value={f.address} onChange={set('address')} placeholder="FC Road" /></Field>
           </div>
-          <div className="rounded-2xl bg-brand-50 p-4 text-sm text-brand-800">
+          <div className="rounded-2xl bg-white/70 p-4 text-sm font-semibold text-ink-700">
             We'll add 4 starter plans (Monthly, Quarterly, Half-yearly, Yearly). Edit prices anytime in <b>Plans</b>.
           </div>
           <ErrorNote msg={err} />

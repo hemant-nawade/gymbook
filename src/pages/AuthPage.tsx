@@ -41,10 +41,10 @@ export default function AuthPage() {
   }
 
   return (
-    <div className="safe-top flex min-h-full flex-col bg-white">
-      <div className="mx-auto w-full max-w-md flex-1 px-5 py-6">
+    <div className="safe-top flex min-h-full flex-col items-center justify-center px-4 py-6">
+      <div className="glass-strong rise w-full max-w-md rounded-[30px] px-6 py-7">
         <Link to="/" className="inline-flex items-center gap-1 text-sm font-semibold text-ink-500"><ArrowLeft className="h-4 w-4" /> Back</Link>
-        <div className="mt-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500 text-white"><Dumbbell className="h-6 w-6" /></div>
+        <div className="mt-8 icon-tile mirror-auto relative h-12 w-12 overflow-hidden bg-[linear-gradient(135deg,#FF7A3D,#E8407A_60%,#8B5CF6)]"><Dumbbell className="h-6 w-6" /></div>
         <h1 className="mt-5 text-[28px] font-extrabold tracking-tight">
           {mode === 'signup' ? 'Register your gym' : mode === 'login' ? 'Welcome back' : 'Reset password'}
         </h1>
