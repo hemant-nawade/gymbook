@@ -576,3 +576,15 @@ grant execute on function public.member_portal(text) to anon, authenticated;
 grant execute on function public.member_self_checkin(text) to anon, authenticated;
 grant execute on function public.member_change_pin(text,text,text) to anon, authenticated;
 grant execute on function public.member_logout(text) to anon, authenticated;
+
+-- Newer Supabase projects don't auto-grant table access to API roles
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on
+  public.gyms, public.gym_staff, public.plans, public.members,
+  public.memberships, public.payments, public.attendance, public.saas_payments
+to authenticated;
+grant select on public.member_overview to authenticated;
+grant execute on function
+  public.is_gym_staff(uuid), public.is_gym_owner(uuid),
+  public.gym_is_live(uuid), public.tier_member_limit(text)
+to authenticated, anon;
