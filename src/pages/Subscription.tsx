@@ -38,7 +38,7 @@ export default function Subscription() {
       const order = data as { order_id: string; amount: number; key_id: string }
       const rz = new window.Razorpay!({
         key: order.key_id, order_id: order.order_id, amount: order.amount, currency: 'INR',
-        name: 'FitDesk', description: `${TIERS.find((t) => t.id === tier)!.name} plan · ${months} month${months > 1 ? 's' : ''}`,
+        name: 'GymBook', description: `${TIERS.find((t) => t.id === tier)!.name} plan · ${months} month${months > 1 ? 's' : ''}`,
         prefill: { email: session?.user.email, contact: gym.phone || '' },
         theme: { color: '#FF5B1F' },
         handler: async (resp: Record<string, string>) => {
@@ -60,7 +60,7 @@ export default function Subscription() {
 
   return (
     <div className="rise">
-      <PageHeader title="Subscription" subtitle="Your FitDesk plan" icon={<Crown className="h-6 w-6" />} />
+      <PageHeader title="Subscription" subtitle="Your GymBook plan" icon={<Crown className="h-6 w-6" />} />
 
       <div className={`mb-5 rounded-[26px] p-5 ${isLive ? 'glass-hero mirror-auto' : 'bg-red-600 text-white'}`}>
         <div className="flex items-center gap-3">

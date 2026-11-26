@@ -1,4 +1,4 @@
-# FitDesk — Gym Management SaaS (Web + Android)
+# GymBook — Gym Management SaaS (Web + Android)
 
 Ek hi code se **web app** aur **Android APK** dono banta hai.
 Stack: React + Vite + TypeScript + Tailwind · Supabase · Capacitor · Razorpay
@@ -74,4 +74,4 @@ Phir Build → Build APK(s).
 
 ## Play Store ke liye
 Ek signed release AAB banana padega (Android Studio → Build → Generate Signed Bundle).
-Uske liye `capacitor.config.json` aur `android/app/build.gradle` mein `appId` ko apne naam ke hisaab se badal lo (jaise `com.yourcompany.fitdesk`).
+Uske liye `capacitor.config.json` aur `android/app/build.gradle` mein `appId` ko apne naam ke hisaab se badal lo (jaise `com.yourcompany.gymbook`).

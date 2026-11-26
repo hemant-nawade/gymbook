@@ -90,7 +90,7 @@ export default function SettingsPage() {
 
       <Link to="/app/subscription" className="card flex items-center gap-3 p-5 lg:hidden">
         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600"><Crown className="h-5 w-5" /></div>
-        <div className="flex-1"><p className="font-bold">FitDesk subscription</p><p className="text-sm capitalize text-ink-500">{gym?.plan === 'trial' ? 'Free trial' : `${gym?.tier} plan`}</p></div>
+        <div className="flex-1"><p className="font-bold">GymBook subscription</p><p className="text-sm capitalize text-ink-500">{gym?.plan === 'trial' ? 'Free trial' : `${gym?.tier} plan`}</p></div>
       </Link>
 
       <form onSubmit={save} className="card space-y-4 p-5">
@@ -115,7 +115,7 @@ export default function SettingsPage() {
       </form>
 
       <Button variant="secondary" className="w-full" icon={<LogOut className="h-4 w-4" />} onClick={async () => { await signOut(); navigate('/') }}>Log out</Button>
-      <p className="pb-4 text-center text-xs text-ink-400">FitDesk v1.0</p>
+      <p className="pb-4 text-center text-xs text-ink-400">GymBook v1.0</p>
     </div>
   )
 }

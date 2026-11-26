@@ -1,5 +1,5 @@
 -- =====================================================================
--- FitDesk — Gym Management SaaS — Supabase schema
+-- GymBook — Gym Management SaaS — Supabase schema
 -- Run this ONCE in Supabase Dashboard → SQL Editor → New query → Run
 -- =====================================================================
 
@@ -195,7 +195,7 @@ begin
   select * into v_gym from gyms where id = new.gym_id for update;
   if not found then raise exception 'Gym not found'; end if;
   if not gym_is_live(new.gym_id) then
-    raise exception 'SUBSCRIPTION_EXPIRED: Your FitDesk plan has expired. Please renew to add members.';
+    raise exception 'SUBSCRIPTION_EXPIRED: Your GymBook plan has expired. Please renew to add members.';
   end if;
   select count(*) into v_count from members where gym_id = new.gym_id and is_active;
   if v_gym.plan = 'active' and v_count >= tier_member_limit(v_gym.tier) then
@@ -360,7 +360,7 @@ begin
   select * into v_m from members where id = p_member;
   if not found or not is_gym_staff(v_m.gym_id) then raise exception 'Member not found'; end if;
   if not gym_is_live(v_m.gym_id) then
-    raise exception 'SUBSCRIPTION_EXPIRED: Your FitDesk plan has expired. Please renew.';
+    raise exception 'SUBSCRIPTION_EXPIRED: Your GymBook plan has expired. Please renew.';
   end if;
   select * into v_p from plans where id = p_plan and gym_id = v_m.gym_id;
   if not found then raise exception 'Plan not found'; end if;

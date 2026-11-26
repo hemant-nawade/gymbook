@@ -39,7 +39,7 @@ export default function Layout() {
   const [more, setMore] = useState(false)
 
   const banner =
-    gym && !isLive ? { cls: 'bg-red-500/90 text-white', text: 'Your FitDesk plan has expired. Renew to keep adding members.' }
+    gym && !isLive ? { cls: 'bg-red-500/90 text-white', text: 'Your GymBook plan has expired. Renew to keep adding members.' }
     : gym?.plan === 'trial' ? { cls: 'bg-white/60 text-ink-800', text: `✨ Free trial · ${daysLeft} day${daysLeft === 1 ? '' : 's'} left — all features unlocked` }
     : gym?.plan === 'active' && daysLeft <= 5 ? { cls: 'bg-amber-100/80 text-amber-900', text: `Plan renews in ${daysLeft} day${daysLeft === 1 ? '' : 's'}` }
     : null
@@ -52,7 +52,7 @@ export default function Layout() {
       {/* Sidebar (desktop) */}
       <aside className="sticky top-0 hidden h-screen w-[268px] shrink-0 p-4 lg:block">
         <div className="glass flex h-full flex-col rounded-[28px] px-3 py-5">
-          <div className="mb-6 px-2"><Brand name={gym?.name || 'FitDesk'} sub={`Gym code · ${gym?.code}`} /></div>
+          <div className="mb-6 px-2"><Brand name={gym?.name || 'GymBook'} sub={`Gym code · ${gym?.code}`} /></div>
           <nav className="no-scrollbar flex flex-1 flex-col gap-1 overflow-y-auto">
             {nav.map(({ to, label, icon: Icon, end }) => (
               <NavLink key={to} to={to} end={end}
@@ -79,7 +79,7 @@ export default function Layout() {
         {/* Mobile top bar */}
         <header className="safe-top sticky top-0 z-30 px-3 pt-2 lg:hidden">
           <div className="glass flex h-14 items-center justify-between rounded-[20px] px-3">
-            <Brand name={gym?.name || 'FitDesk'} sub={gym?.plan === 'trial' ? `Trial · ${daysLeft}d left` : `${gym?.tier} plan`} />
+            <Brand name={gym?.name || 'GymBook'} sub={gym?.plan === 'trial' ? `Trial · ${daysLeft}d left` : `${gym?.tier} plan`} />
             <button onClick={() => navigate('/app/members/new')} className="icon-tile h-10 w-10 bg-[linear-gradient(135deg,#FF7A3D,#E8407A)]" aria-label="Add member">
               <UserPlus className="h-5 w-5" />
             </button>

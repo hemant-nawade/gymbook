@@ -25,7 +25,7 @@ import Reports from './pages/Reports'
 
 function RequireGym({ children }: { children: ReactNode }) {
   const { session, gym, loading } = useGym()
-  if (loading) return <Spinner className="min-h-screen" label="Loading FitDesk…" />
+  if (loading) return <Spinner className="min-h-screen" label="Loading GymBook…" />
   if (!session) return <Navigate to="/login" replace />
   if (!gym) return <Navigate to="/onboarding" replace />
   return <>{children}</>
@@ -33,7 +33,7 @@ function RequireGym({ children }: { children: ReactNode }) {
 
 function RequireSession({ children }: { children: ReactNode }) {
   const { session, gym, loading } = useGym()
-  if (loading) return <Spinner className="min-h-screen" label="Loading FitDesk…" />
+  if (loading) return <Spinner className="min-h-screen" label="Loading GymBook…" />
   if (!session) return <Navigate to="/login" replace />
   if (gym) return <Navigate to="/app" replace />
   return <>{children}</>
@@ -41,7 +41,7 @@ function RequireSession({ children }: { children: ReactNode }) {
 
 function Home() {
   const { session, gym, loading } = useGym()
-  if (loading) return <Spinner className="min-h-screen" label="Loading FitDesk…" />
+  if (loading) return <Spinner className="min-h-screen" label="Loading GymBook…" />
   if (session) return <Navigate to={gym ? '/app' : '/onboarding'} replace />
   return <Welcome />
 }

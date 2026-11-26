@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* =====================================================================
-   FitDesk "mirror" glass design system
+   GymBook "mirror" glass design system
    ===================================================================== */
 @layer base {
   html, body, #root { height: 100%; }

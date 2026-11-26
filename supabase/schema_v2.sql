@@ -1,5 +1,5 @@
 -- =====================================================================
--- FitDesk v2 — run ONCE in Supabase → SQL Editor (after schema.sql). Safe to run again.
+-- GymBook v2 — run ONCE in Supabase → SQL Editor (after schema.sql). Safe to run again.
 -- Adds: enquiries/leads, expenses, body progress, member photos, reports, demo data.
 -- =====================================================================
 
@@ -261,7 +261,7 @@ declare
   i int; d int; v_phone text; v_count int := 0; v_d date; v_join date;
 begin
   if not is_gym_owner(p_gym) then raise exception 'Only the gym owner can load demo data'; end if;
-  if not gym_is_live(p_gym) then raise exception 'SUBSCRIPTION_EXPIRED: Your FitDesk plan has expired.'; end if;
+  if not gym_is_live(p_gym) then raise exception 'SUBSCRIPTION_EXPIRED: Your GymBook plan has expired.'; end if;
   if exists (select 1 from members where gym_id = p_gym and is_demo) then raise exception 'Demo data is already loaded. Remove it first.'; end if;
   select array_agg(id order by price) into v_plans from plans where gym_id = p_gym and is_active;
   if v_plans is null then raise exception 'Create at least one plan first'; end if;

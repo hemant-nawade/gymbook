@@ -10,7 +10,7 @@ export default function MemberCard({ gymName, gymCode, name, code, photo, plan, 
 }) {
   const [qr, setQr] = useState<string>('')
   useEffect(() => {
-    QRCode.toDataURL(`FITDESK:${gymCode || ''}:${code}`, { margin: 1, width: 220, color: { dark: '#14161C', light: '#FFFFFF' } }).then(setQr).catch(() => setQr(''))
+    QRCode.toDataURL(`GYMBOOK:${gymCode || ''}:${code}`, { margin: 1, width: 220, color: { dark: '#14161C', light: '#FFFFFF' } }).then(setQr).catch(() => setQr(''))
   }, [code, gymCode])
   const live = status === 'active' || status === 'expiring'
   return (

@@ -10,7 +10,7 @@ export default function Welcome() {
         <nav className="rise flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="icon-tile mirror-auto relative h-11 w-11 overflow-hidden bg-[linear-gradient(135deg,#FF7A3D,#E8407A_60%,#8B5CF6)]"><Dumbbell className="h-6 w-6 text-white" /></div>
-            <span className="text-2xl font-extrabold tracking-tight">FitDesk</span>
+            <span className="text-2xl font-extrabold tracking-tight">GymBook</span>
           </div>
           <Link to="/login" className="glass rounded-2xl px-4 py-2 text-sm font-bold">Owner login</Link>
         </nav>
@@ -24,7 +24,7 @@ export default function Welcome() {
               Your gym. <br /><span className="gradient-text">Fully in control.</span>
             </h1>
             <p className="rise mt-5 max-w-lg text-[17px] leading-relaxed text-ink-600" style={{ '--i': 3 } as CSSProperties}>
-              Members, fees, dues, attendance, enquiries, expenses and a member app with QR card — FitDesk runs your gym from your phone and computer.
+              Members, fees, dues, attendance, enquiries, expenses and a member app with QR card — GymBook runs your gym from your phone and computer.
             </p>
             <div className="rise mt-8 flex flex-col gap-3 sm:flex-row" style={{ '--i': 4 } as CSSProperties}>
               <Link to="/login?mode=signup" className="relative inline-flex h-14 items-center justify-center gap-2 overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#FF7A3D,#FF5B1F_45%,#E8407A)] px-7 text-[16px] font-extrabold text-white shadow-[0_18px_34px_-14px_rgba(232,64,122,.8)] mirror">

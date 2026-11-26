@@ -85,7 +85,7 @@ export default function Expenses() {
       </div>
 
       {!rows ? <Spinner /> : rows.length === 0 ? (
-        <div className="card"><Empty icon={<Receipt className="h-7 w-7" />} title="No expenses in this period" text="Add rent, trainer salary, electricity… FitDesk shows your real profit on the dashboard."
+        <div className="card"><Empty icon={<Receipt className="h-7 w-7" />} title="No expenses in this period" text="Add rent, trainer salary, electricity… GymBook shows your real profit on the dashboard."
           action={<Button onClick={() => setEdit({ category: 'rent', amount: '', spent_on: todayISO(), note: '' })}>Add expense</Button>} /></div>
       ) : (
         <div className="card divide-y divide-white/70">

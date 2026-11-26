@@ -1,4 +1,4 @@
-// FitDesk subscription tiers (what gyms pay you). Keep in sync with supabase/functions/_shared/pricing.ts
+// GymBook subscription tiers (what gyms pay you). Keep in sync with supabase/functions/_shared/pricing.ts
 export type Tier = 'gold' | 'premium' | 'diamond'
 
 export const TIERS: { id: Tier; name: string; monthly: number; members: string; features: string[]; color: string }[] = [
